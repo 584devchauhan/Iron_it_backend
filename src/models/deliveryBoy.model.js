@@ -36,6 +36,11 @@ const deliverySchema = new mongoose.Schema(
       type: String,
       required: true,
     },
+    role: {
+      type: String,
+      enum: ["USER", "DELIVERY_BOY", "ADMIN"],
+      default: "DELIVERY_BOY",
+    },
   },
   {
     timestamps: true,

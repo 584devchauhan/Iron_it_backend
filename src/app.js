@@ -4,7 +4,7 @@ import cors from "cors";
 import dbConnect from "./db/db.js";
 import cookieParser from "cookie-parser";
 
-//middleWare
+//middleWareRoute
 import authRoutes from "./routes/auth.route.js";
 
 //routes

@@ -43,7 +43,7 @@ const register = async (req, res) => {
     process.env.SECRET_KEY,
   );
 
-  res.cookie("Token", token, {
+  res.cookie("deliveryBoyToken", token, {
     httpOnly: true,
     secure: false,
     sameSite: "lax",
@@ -73,7 +73,7 @@ const login = async (req, res) => {
     process.env.SECRET_KEY,
   );
 
-  res.cookie("Token", token, {
+  res.cookie("deliveryBoyToken", token, {
     httpOnly: true,
     secure: false,
     sameSite: "lax",
@@ -83,7 +83,7 @@ const login = async (req, res) => {
 };
 
 const logout = (req, res) => {
-  res.clearCookie("Token", { httpOnly: true, secure: false, sameSite: "lax" });
+  res.clearCookie("deliveryBoyToken", { httpOnly: true, secure: false, sameSite: "lax" });
   res.status(200).json({ message: "logedOut Succesfully" });
 };
 

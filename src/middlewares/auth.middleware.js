@@ -2,7 +2,7 @@ import jwt from "jsonwebtoken";
 // import cookie from "cookie-parser";
 
 const auth = async (req, res, next) => {
-  const token = req.cookies.Token;
+  const token = req.cookies.userToken;
 
   if (!token) {
     return res.status(401).json({ message: "Unauthorised" });

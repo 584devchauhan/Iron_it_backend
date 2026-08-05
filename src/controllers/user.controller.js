@@ -30,7 +30,7 @@ const rgisterUser = async (req, res) => {
     process.env.SECRET_KEY,
   );
 
-  res.cookie("Token", token, {
+  res.cookie("userToken", token, {
     httpOnly: true,
     secure: false,
     sameSite: "lax",
@@ -60,7 +60,7 @@ const isLogin = async (req, res) => {
     },
     process.env.SECRET_KEY,
   );
-  res.cookie("Token", token, {
+  res.cookie("userToken", token, {
     httpOnly: true,
     secure: false,
     sameSite: "lax",
@@ -69,7 +69,7 @@ const isLogin = async (req, res) => {
 };
 
 const logOut = (req, res) => {
-  res.clearCookie("Token", { httpOnly: true, secure: false, sameSite: "lax" });
+  res.clearCookie("userToken", { httpOnly: true, secure: false, sameSite: "lax" });
   res.status(200).json({
     message: "Logged out successfully",
   });

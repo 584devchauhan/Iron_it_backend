@@ -3,7 +3,7 @@ import Order from "../models/order.model.js";
 
 const userOrders = async (req, res) => {
   try {
-    const orders = await Order.find({ userId: req.params.id })
+    const orders = await Order.find({ userId: req.user.id })
       .populate("items.service")
       .sort({ createdAt: -1 });
 
