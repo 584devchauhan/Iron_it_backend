@@ -27,7 +27,7 @@ const acceptOrder = async (req, res) => {
   }
 
   if (order.deliveryBoyId) {
-    return res.status(400).json({ message: "Already accepted" });
+    return res.status(409).json({ message: "Already accepted" });
   }
 
   order.deliveryBoyId = req.user.id;
@@ -35,7 +35,7 @@ const acceptOrder = async (req, res) => {
 
   await order.save();
   emitToUser(order.userId, "order-updated", order);
-  res.json(order);
+  res.json({ message: "Order accepted", order });
 };
 
 const myOrder = async (req, res) => {
