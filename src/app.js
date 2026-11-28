@@ -16,6 +16,8 @@ import createOrderRoute from "./routes/createOrder.route.js";
 import orderDeliveryRoute from "./routes/orderDelivery.route.js";
 import deliveryAuth from "./routes/deliveryAuth.route.js";
 import dashBoardRoute from "./routes/dashBoard.route.js";
+import orderStatusRoute from "./routes/orderStatus.route.js";
+import deliveryHistory from "./routes/deliveryHistory.route.js";
 import userOrderRoute from "./routes/userOrder.route.js";
 
 dbConnect();
@@ -48,7 +50,14 @@ app.use("/auth/api", authRoutes, userRoutes);
 app.use("/api/premium", premiumRoutes);
 app.use("/api/place", serviceRoute);
 app.use("/api/delivery/auth", deliveryAuth, deliveryRoute);
-app.use("/api/order", createOrderRoute, orderDeliveryRoute, dashBoardRoute);
+app.use(
+  "/api/order",
+  createOrderRoute,
+  orderDeliveryRoute,
+  dashBoardRoute,
+  orderStatusRoute,
+);
 app.use("/api/user", userOrderRoute);
+app.use("/api/deliveryboy", deliveryHistory);
 
 export default app;
